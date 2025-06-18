@@ -6,7 +6,7 @@ import { Textarea } from "@/components/ui/textarea"
 import { Card, CardContent } from "@/components/ui/card"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { ArrowLeftRight, Volume2, Copy, RotateCcw, Zap, Settings, AlertTriangle } from "lucide-react"
-import { motion, AnimatePresence, useMotionValue } from "framer-motion"
+import { motion, AnimatePresence } from "framer-motion"
 
 type TranslationEngineProps = {}
 
@@ -34,9 +34,7 @@ export default function TranslationEngine() {
   const [translationSource, setTranslationSource] = useState("")
   const [error, setError] = useState("")
   const [usedFallback, setUsedFallback] = useState(false)
-
-  const mouseX = useMotionValue(0)
-  const mouseY = useMotionValue(0)
+  const [isMounted, setIsMounted] = useState(false)
 
   const languages = [
     { code: "en", name: "English", flag: "🇺🇸" },
@@ -57,6 +55,11 @@ export default function TranslationEngine() {
     "I love Rwanda": "Ndakunda u Rwanda",
     "Welcome to our country": "Murakaza neza mu gihugu cyacu",
   }
+
+  // Set mounted state
+  useEffect(() => {
+    setIsMounted(true)
+  }, [])
 
   // Typewriter effect for translation
   useEffect(() => {
@@ -142,6 +145,8 @@ export default function TranslationEngine() {
 
   // Debounced translation
   useEffect(() => {
+    if (!isMounted) return
+
     if (!sourceText.trim()) {
       setTargetText("")
       setTypingText("")
@@ -157,7 +162,7 @@ export default function TranslationEngine() {
     }, 1000) // Wait 1 second after user stops typing
 
     return () => clearTimeout(timer)
-  }, [sourceText, sourceLang, targetLang, selectedModel])
+  }, [sourceText, sourceLang, targetLang, selectedModel, isMounted])
 
   const switchLanguages = () => {
     setSourceLang(targetLang)
@@ -182,7 +187,7 @@ export default function TranslationEngine() {
   }
 
   const copyToClipboard = async () => {
-    if (targetText) {
+    if (targetText && isMounted) {
       try {
         await navigator.clipboard.writeText(targetText)
         // You could add a toast notification here
@@ -203,6 +208,18 @@ export default function TranslationEngine() {
     if (source.includes("Fallback")) return "text-blue-600 bg-blue-100"
     if (source.includes("Error")) return "text-gray-600 bg-gray-100"
     return "text-blue-600 bg-blue-100"
+  }
+
+  // Show loading state until mounted
+  if (!isMounted) {
+    return (
+      <section id="translation-engine" className="py-20 px-4 sm:px-6 lg:px-8 bg-white">
+        <div className="max-w-6xl mx-auto text-center">
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-orange-600 mx-auto mb-4"></div>
+          <p className="text-gray-600">Loading Translation Engine...</p>
+        </div>
+      </section>
+    )
   }
 
   return (

@@ -6,6 +6,9 @@ export function useMediaQuery(query: string): boolean {
   const [matches, setMatches] = useState(false)
 
   useEffect(() => {
+    // Only run on client side
+    if (typeof window === "undefined") return
+
     const media = window.matchMedia(query)
 
     // Update the state initially

@@ -9,6 +9,8 @@ export default function HeroSection() {
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 })
   const [isHovered, setIsHovered] = useState(false)
   const [particles, setParticles] = useState<Array<{ id: number; x: number; y: number }>>([])
+  const [windowSize, setWindowSize] = useState({ width: 1200, height: 800 })
+  const [isMounted, setIsMounted] = useState(false)
 
   const mouseX = useMotionValue(0)
   const mouseY = useMotionValue(0)
@@ -19,7 +21,31 @@ export default function HeroSection() {
   const particleXTransform = useTransform(mouseX, (x) => x * 0.02)
   const particleYTransform = useTransform(mouseY, (y) => y * 0.02)
 
+  const badgeXTransform = useTransform(springX, (x) => (x - windowSize.width / 2) * 0.01)
+  const badgeYTransform = useTransform(springY, (y) => (y - windowSize.height / 2) * 0.01)
+
+  // Set mounted state
   useEffect(() => {
+    setIsMounted(true)
+  }, [])
+
+  useEffect(() => {
+    if (!isMounted) return
+
+    // Set window size on client side only
+    setWindowSize({ width: window.innerWidth, height: window.innerHeight })
+
+    const handleResize = () => {
+      setWindowSize({ width: window.innerWidth, height: window.innerHeight })
+    }
+
+    window.addEventListener("resize", handleResize)
+    return () => window.removeEventListener("resize", handleResize)
+  }, [isMounted])
+
+  useEffect(() => {
+    if (!isMounted) return
+
     const handleMouseMove = (e: MouseEvent) => {
       const { clientX, clientY } = e
       setMousePosition({ x: clientX, y: clientY })
@@ -29,20 +55,83 @@ export default function HeroSection() {
 
     window.addEventListener("mousemove", handleMouseMove)
     return () => window.removeEventListener("mousemove", handleMouseMove)
-  }, [mouseX, mouseY])
+  }, [mouseX, mouseY, isMounted])
 
   useEffect(() => {
-    // Generate floating particles
+    if (!isMounted) return
+
+    // Generate floating particles only on client side
     const newParticles = Array.from({ length: 20 }, (_, i) => ({
       id: i,
-      x: Math.random() * window.innerWidth,
-      y: Math.random() * window.innerHeight,
+      x: Math.random() * windowSize.width,
+      y: Math.random() * windowSize.height,
     }))
     setParticles(newParticles)
-  }, [])
+  }, [windowSize, isMounted])
 
   const scrollToTranslation = () => {
-    document.getElementById("translation-engine")?.scrollIntoView({ behavior: "smooth" })
+    if (isMounted) {
+      document.getElementById("translation-engine")?.scrollIntoView({ behavior: "smooth" })
+    }
+  }
+
+  // Don't render interactive elements until mounted
+  if (!isMounted) {
+    return (
+      <section className="relative min-h-screen flex items-center justify-center px-4 sm:px-6 lg:px-8 pattern-weave overflow-hidden">
+        <div className="absolute inset-0 bg-gradient-to-br from-amber-100/50 via-orange-100/30 to-red-100/50" />
+        <div className="relative max-w-6xl mx-auto text-center">
+          <div className="flex items-center justify-center mb-6">
+            <div className="flex items-center space-x-3 bg-white/80 backdrop-blur-sm px-6 py-3 rounded-full shadow-lg">
+              <Globe className="h-6 w-6 text-orange-600" />
+              <span className="text-orange-800 font-medium">
+                Sparse-Bayesian Cross-Lingual Transformer by Chris Mazimpaka
+              </span>
+              <Heart className="h-5 w-5 text-red-500" />
+            </div>
+          </div>
+          <h1 className="text-4xl sm:text-6xl lg:text-7xl font-bold text-gray-900 mb-6 leading-tight">
+            <span>Bridging Language Gaps</span>
+            <span className="block text-orange-600 font-serif italic">with AI</span>
+          </h1>
+          <p className="text-xl sm:text-2xl text-gray-700 mb-8 max-w-4xl mx-auto leading-relaxed">
+            Preserving the rich linguistic heritage of Africa through cutting-edge machine translation research.
+            <span className="block mt-2 text-orange-700 font-medium">
+              Empowering communities, one translation at a time.
+            </span>
+          </p>
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-12">
+            <Button
+              onClick={scrollToTranslation}
+              size="lg"
+              className="bg-orange-600 hover:bg-orange-700 text-white px-8 py-4 text-lg rounded-full shadow-lg"
+            >
+              Try It Now
+              <ArrowRight className="h-5 w-5 ml-2" />
+            </Button>
+            <Button
+              variant="outline"
+              size="lg"
+              className="border-orange-300 text-orange-700 hover:bg-orange-50 px-8 py-4 text-lg rounded-full"
+            >
+              Explore Research
+            </Button>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-8 max-w-4xl mx-auto">
+            {[
+              { value: "Kinyarwanda", label: "African Languages" },
+              { value: "94.2%", label: "Translation Accuracy" },
+              { value: "50K+", label: "Community Translations" },
+            ].map((stat, index) => (
+              <div key={index} className="text-center">
+                <div className="text-3xl font-bold text-orange-600 mb-2">{stat.value}</div>
+                <div className="text-gray-600">{stat.label}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+    )
   }
 
   // Morphing blob animation
@@ -110,8 +199,8 @@ export default function HeroSection() {
           <motion.div
             className="flex items-center justify-center mb-6"
             style={{
-              x: useTransform(springX, (x) => (x - window.innerWidth / 2) * 0.01),
-              y: useTransform(springY, (y) => (y - window.innerHeight / 2) * 0.01),
+              x: badgeXTransform,
+              y: badgeYTransform,
             }}
           >
             <motion.div
