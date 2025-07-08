@@ -7,7 +7,7 @@ import { usePathname } from "next/navigation";
 import AnimatedBackground from "@/components/animated-background";
 
 export default function WaitlistPage() {
-  const pathname = typeof window !== "undefined" ? window.location.pathname : "/waitlist";
+  const pathname = usePathname();
   const waitlist = {
     title: "Join the Waitlist",
     subtitle: "Sign up to get early access. We’ll notify you when you’re approved!",

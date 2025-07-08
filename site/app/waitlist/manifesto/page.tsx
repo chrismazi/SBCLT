@@ -6,7 +6,7 @@ import AnimatedBackground from "@/components/animated-background";
 import { useEffect, useState } from "react";
 
 export default function ManifestoPage() {
-  const pathname = typeof window !== "undefined" ? window.location.pathname : "/waitlist/manifesto";
+  const pathname = usePathname();
   // More visible animated background bubbles
   // Only show background on screens >= 640px (sm)
   const [showBg, setShowBg] = useState(true);
@@ -19,7 +19,9 @@ export default function ManifestoPage() {
 
   return (
     <div className="relative min-h-screen flex flex-col items-center justify-center">
-      {showBg && <AnimatedBackground />}
+      {showBg ? <AnimatedBackground /> : (
+        <div className="absolute inset-0 -z-10 bg-gradient-to-br from-amber-50 via-orange-50 to-red-50" />
+      )}
       <div className="w-full flex flex-col items-center justify-center mt-24">
         <div className="mb-6 flex justify-center">
           <div className="flex rounded-full bg-white/80 border border-gray-200 shadow-md p-1">
