@@ -95,9 +95,9 @@ export default function HeroSection() {
             <span className="block text-orange-600 font-serif italic">with AI</span>
           </h1>
           <p className="text-xl sm:text-2xl text-gray-700 mb-8 max-w-4xl mx-auto leading-relaxed">
-            Preserving the rich linguistic heritage of Africa through cutting-edge machine translation research.
+            Protecting Africa’s language heritage using modern translation tools.
             <span className="block mt-2 text-orange-700 font-medium">
-              Empowering communities, one translation at a time.
+              Making language a bridge, not a barrier.
             </span>
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-12">
