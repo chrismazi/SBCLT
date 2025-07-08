@@ -1,18 +1,8 @@
 import { NextResponse } from "next/server";
 import crypto from "crypto";
-import fs from "fs";
-import path from "path";
 
-const TOKENS_FILE = path.join(process.cwd(), "unlock-tokens.json");
-
-function loadTokens() {
-  if (!fs.existsSync(TOKENS_FILE)) return {};
-  return JSON.parse(fs.readFileSync(TOKENS_FILE, "utf-8"));
-}
-
-function saveTokens(tokens: any) {
-  fs.writeFileSync(TOKENS_FILE, JSON.stringify(tokens, null, 2));
-}
+const redisUrl = process.env.UPSTASH_REDIS_REST_URL;
+const redisToken = process.env.UPSTASH_REDIS_REST_TOKEN;
 
 export async function POST(request: Request) {
   const data = await request.json();
@@ -20,10 +10,23 @@ export async function POST(request: Request) {
   if (!email || typeof email !== "string" || !email.includes("@")) {
     return NextResponse.json({ success: false, error: "Invalid email." }, { status: 400 });
   }
-  const tokens = loadTokens();
   // Generate a unique token
-  const token = crypto.randomBytes(24).toString("hex");
-  tokens[token] = { email, used: false, created: Date.now() };
-  saveTokens(tokens);
+  const token = Array.from(crypto.getRandomValues(new Uint8Array(24))).map(b => b.toString(16).padStart(2, '0')).join('');
+  // Store in Upstash Redis
+  const res = await fetch(`${redisUrl}/set/unlock:${token}`, {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${redisToken}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({
+      value: JSON.stringify({ email, used: false, created: Date.now() }),
+      // Optionally, set an expiration (e.g., 7 days)
+      // ex: 60 * 60 * 24 * 7,
+    }),
+  });
+  if (!res.ok) {
+    return NextResponse.json({ success: false, error: "Failed to store token." }, { status: 500 });
+  }
   return NextResponse.json({ success: true, token });
 } 

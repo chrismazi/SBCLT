@@ -1,17 +1,7 @@
 import { NextResponse } from "next/server";
-import fs from "fs";
-import path from "path";
 
-const TOKENS_FILE = path.join(process.cwd(), "unlock-tokens.json");
-
-function loadTokens() {
-  if (!fs.existsSync(TOKENS_FILE)) return {};
-  return JSON.parse(fs.readFileSync(TOKENS_FILE, "utf-8"));
-}
-
-function saveTokens(tokens: any) {
-  fs.writeFileSync(TOKENS_FILE, JSON.stringify(tokens, null, 2));
-}
+const redisUrl = process.env.UPSTASH_REDIS_REST_URL;
+const redisToken = process.env.UPSTASH_REDIS_REST_TOKEN;
 
 export async function GET(request: Request) {
   const { searchParams } = new URL(request.url);
@@ -19,11 +9,32 @@ export async function GET(request: Request) {
   if (!token) {
     return NextResponse.json({ success: false, error: "Missing token." }, { status: 400 });
   }
-  const tokens = loadTokens();
-  if (!tokens[token] || tokens[token].used) {
+  // Get token data from Upstash Redis
+  const res = await fetch(`${redisUrl}/get/unlock:${token}`, {
+    headers: {
+      Authorization: `Bearer ${redisToken}`,
+    },
+  });
+  if (!res.ok) {
+    return NextResponse.json({ success: false, error: "Token not found." }, { status: 400 });
+  }
+  const { result } = await res.json();
+  if (!result) {
     return NextResponse.json({ success: false, error: "Invalid or used token." }, { status: 400 });
   }
-  tokens[token].used = true;
-  saveTokens(tokens);
+  const tokenData = JSON.parse(result);
+  if (tokenData.used) {
+    return NextResponse.json({ success: false, error: "Invalid or used token." }, { status: 400 });
+  }
+  // Mark as used
+  tokenData.used = true;
+  await fetch(`${redisUrl}/set/unlock:${token}`, {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${redisToken}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({ value: JSON.stringify(tokenData) }),
+  });
   return NextResponse.json({ success: true });
 } 
