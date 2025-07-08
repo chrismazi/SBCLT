@@ -1,8 +1,8 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useState, Suspense } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 
-export default function UnlockPage() {
+function UnlockContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const [status, setStatus] = useState<"checking" | "granted" | "invalid">("checking");
@@ -13,7 +13,6 @@ export default function UnlockPage() {
       setStatus("invalid");
       return;
     }
-    // Call API to validate and use the token
     fetch(`/api/validate-unlock-token?token=${token}`)
       .then(res => res.json())
       .then(data => {
@@ -38,5 +37,13 @@ export default function UnlockPage() {
         {status === "invalid" && <><h1 className="text-2xl font-bold text-red-700 mb-2">Invalid or Used Link</h1><p className="text-gray-700">This unlock link is invalid or has already been used.</p></>}
       </div>
     </div>
+  );
+}
+
+export default function UnlockPage() {
+  return (
+    <Suspense fallback={<div>Loading...</div>}>
+      <UnlockContent />
+    </Suspense>
   );
 } 
