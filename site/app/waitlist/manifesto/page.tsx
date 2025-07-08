@@ -24,7 +24,7 @@ export default function ManifestoPage() {
             My mission is to build a platform that showcases not only my technical skills, but also my commitment to collaboration, innovation, and ethical responsibility. Every line of code reflects my dedication to quality, user experience, and continuous improvement.
           </p>
           <p className="text-gray-700">
-            Thank you for supporting my vision and being part of this milestone. Together, we are shaping the future one project at a time.
+            Thank you for supporting my vision and being part of this milestone. Together we are shaping the future one project at a time.
           </p>
           <div className="mt-6 text-gray-500 text-sm">
             Prince Chris Mazimpaka<br />
