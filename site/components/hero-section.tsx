@@ -280,7 +280,7 @@ export default function HeroSection() {
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ delay: 2, duration: 0.6 }}
               >
-                Preserving the rich linguistic heritage of Africa through cutting-edge machine translation research.
+                Protecting Africa’s language heritage using modern translation tools
               </motion.span>
               <motion.span
                 className="block mt-2 text-orange-700 font-medium"
@@ -288,7 +288,7 @@ export default function HeroSection() {
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ delay: 2.5, duration: 0.6, ease: "backOut" }}
               >
-                Empowering communities, one translation at a time.
+                Making language a bridge, not a barrier.
               </motion.span>
             </p>
           </motion.div>
