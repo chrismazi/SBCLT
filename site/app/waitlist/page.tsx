@@ -9,12 +9,12 @@ import AnimatedBackground from "@/components/animated-background";
 export default function WaitlistPage() {
   const pathname = usePathname();
   const waitlist = {
-    title: "Join the Waitlist",
-    subtitle: "Sign up to get early access. We’ll notify you when you’re approved!",
+    title: "Request Access",
+    subtitle: "This site is currently private. Enter your email to request access  we’ll notify you once your request has been approved.",
     button: {
-      idleCopy: "Join Waitlist",
+      idleCopy: "Send Request",
       successCopy: "Added!",
-      submittingCopy: "Joining...",
+      submittingCopy: "Sending...",
     },
   };
 

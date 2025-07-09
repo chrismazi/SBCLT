@@ -27,10 +27,12 @@ export function InputForm({ formAction, buttonCopy, ...props }: InputForm) {
   const [error, setError] = useState<string>()
   const [value, setValue] = useState("")
   const errorTimeout = useRef<NodeJS.Timeout | null>(null)
+  const [showSuccess, setShowSuccess] = useState(false)
 
   // Auto-reset success state back to idle after 2 seconds
   useEffect(() => {
     if (state === STATES.success) {
+      setShowSuccess(true)
       const resetTimeout = setTimeout(() => {
         setState(STATES.idle)
       }, 2000)
@@ -128,9 +130,17 @@ export function InputForm({ formAction, buttonCopy, ...props }: InputForm) {
       </div>
       <div className="w-full h-2" />
       {error && <p className="absolute text-xs text-[#ff0000] top-full -translate-y-1/2 px-2">{error}</p>}
-      {state === "success" && (
-        <div className="mt-4 p-3 rounded-xl bg-white shadow text-center text-green-700 font-medium border border-green-200">
-          Thank you! You’ve been added to the waitlist.
+      {showSuccess && (
+        <div className="mt-4 p-3 rounded-xl bg-white shadow text-center text-green-700 font-medium border border-green-200 relative flex items-center justify-center">
+          <span className="flex-1">Thank you! Your request has been submitted. We’ll notify you via email.</span>
+          <button
+            type="button"
+            aria-label="Close"
+            className="absolute right-2 top-1 text-gray-400 hover:text-gray-700 text-lg font-bold"
+            onClick={() => { setShowSuccess(false); setState(STATES.idle); }}
+          >
+            ×
+          </button>
         </div>
       )}
     </form>
