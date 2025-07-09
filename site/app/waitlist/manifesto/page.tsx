@@ -36,14 +36,16 @@ export default function ManifestoPage() {
         <WaitlistWrapper>
           <div className="space-y-4 text-center">
             <h1 className="text-2xl sm:text-3xl font-bold text-gray-900">Manifesto</h1>
-            <p className="text-gray-700 text-lg">
-              This project is the culmination of my journey as final year student doing Mathematics, driven by curiosity, creativity, and a desire to make a real impact. I believe that technology should empower people, foster learning, and solve meaningful problems.
+            <p className="text-gray-700">
+            This project represents the work I have done as a final-year Mathematics student. It is guided by curiosity, practical thinking, and the goal of solving real problems.
             </p>
             <p className="text-gray-700">
-              My mission is to build a platform that showcases not only my technical skills, but also my commitment to collaboration, innovation, and ethical responsibility. Every line of code reflects my dedication to quality, user experience, and continuous improvement.
+            I believe technology should make tasks easier, support learning, and offer useful solutions. Through this project, I aim to show my technical skills, along with my focus on collaboration, clear ideas, and responsibility.            </p>
+            <p className="text-gray-700"> 
+            Every part of this platform reflects my attention to quality, simplicity, and steady progress. I have built it with care and a focus on creating a good user experience.  
             </p>
             <p className="text-gray-700">
-              Thank you for supporting my vision and being part of this milestone. Together we are shaping the future one project at a time.
+            Thank you for taking the time to explore my work. I hope it shows both my skills and my approach to problem-solving.
             </p>
             <div className="mt-6 text-gray-500 text-sm">
               Prince Chris Mazimpaka<br />
