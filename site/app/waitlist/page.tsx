@@ -25,7 +25,7 @@ export default function WaitlistPage() {
         <div className="mb-6 flex justify-center">
           <div className="flex rounded-full bg-white/80 border border-gray-200 shadow-md p-1">
             <Link href="/waitlist" legacyBehavior>
-              <a className={`px-5 py-2 rounded-full font-medium transition-colors duration-200 ${pathname === "/waitlist" ? "bg-white text-gray-900 shadow" : "text-gray-500 hover:text-gray-700"}`}>Waitlist</a>
+              <a className={`px-5 py-2 rounded-full font-medium transition-colors duration-200 ${pathname === "/waitlist" ? "bg-white text-gray-900 shadow" : "text-gray-500 hover:text-gray-700"}`}>Join</a>
             </Link>
             <Link href="/waitlist/manifesto" legacyBehavior>
               <a className={`px-5 py-2 rounded-full font-medium transition-colors duration-200 ${pathname === "/waitlist/manifesto" ? "bg-white text-gray-900 shadow" : "text-gray-500 hover:text-gray-700"}`}>Manifesto</a>
