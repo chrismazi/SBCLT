@@ -1,28 +1,10 @@
-import type React from "react"
-import { Geist } from "next/font/google"
+﻿import type React from "react"
+import type { Metadata } from "next"
 import "./globals.css"
-
-const geist = Geist({
-  subsets: ["latin"],
-  display: "swap",
-})
-
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode
-}) {
-  return (
-    <html lang="en" className={geist.className}>
-      <head>
-        <title>Chris' Project</title>
-        <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-      </head>
-      <body className="bg-black text-white">{children}</body>
-    </html>
-  )
+export const metadata: Metadata = {
+  title: "SBCLT | English & Kinyarwanda Translation",
+  description: "Find your words in English and Kinyarwanda. Explore the SBCLT translation demo, everyday expressions, and the research behind the project.",
 }
-
-export const metadata = {
-      generator: 'v0.dev'
-    };
+export default function RootLayout({children}: {children: React.ReactNode}) {
+  return <html lang="en"><body>{children}</body></html>
+}

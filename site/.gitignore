@@ -5,6 +5,12 @@
 
 # next.js
 /.next/
+/.next-preview/
+/.next-verify/
+/.browser-preview/
+/.browser-review/
+/desktop-preview.png
+/mobile-preview.png
 /out/
 
 # production
