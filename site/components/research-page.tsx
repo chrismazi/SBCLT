@@ -255,7 +255,7 @@ export default function ResearchPage() {
       </Reveal>
       <div className="research-body" style={{marginTop: 10}}>
         <Reveal>
-          <p><strong>KinyCOMET</strong> (Mazimpaka, Nehring, Rutunda and España-Bonet, submitted to LREC-COLING 2026) builds a scoring model for Kinyarwanda and English translation. Twenty-nine students rated translations from 1 to 100 for six systems: Claude 3.7 Sonnet, GPT-4o, GPT-4.1, Gemini 2.0 Flash, and NLLB at 1.3B and 600M. After dropping the samples where raters disagreed too much, <strong>4,303 rated translations</strong> were left. Two COMET models were then trained on them.</p>
+          <p><strong>KinyCOMET</strong> (Mazimpaka, Nehring, Rutunda and España-Bonet, <a href="https://aclanthology.org/2026.lrec-1.383/" target="_blank" rel="noopener noreferrer">published at LREC 2026</a>) builds a scoring model for Kinyarwanda and English translation. Sixteen linguistics students rated translations from 1 to 100 for six systems: Claude 3.7 Sonnet, GPT-4o, GPT-4.1, Gemini 2.0 Flash, and NLLB at 1.3B and 600M, with three raters for each translation. After dropping the translations where raters disagreed too much, <strong>4,303 rated translations</strong> were left. Two COMET models were then trained on them.</p>
           <p>The main finding is not that the new score wins. It is <strong>how far behind BLEU is</strong>.</p>
         </Reveal>
       </div>

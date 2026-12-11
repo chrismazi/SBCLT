@@ -112,3 +112,4 @@
 @media (max-width:760px){.compare-table{display:block;overflow-x:auto;white-space:nowrap}}
 .research-body .callout{margin-top:24px;padding:22px 24px;border-left:2px solid #8fa661;background:#ffffff06;border-radius:0 12px 12px 0;color:#c9ccc2}
 .research-body em{color:#c4dca2;font-style:normal}
+.research-body a{color:var(--ink);text-decoration:underline;text-decoration-color:#8fa661;text-underline-offset:3px;transition:color .2s}.research-body a:hover{color:#c5e4a0}

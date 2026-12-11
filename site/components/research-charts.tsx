@@ -176,7 +176,7 @@ export function CorpusChart() {
 }
 
 // Figures from KinyCOMET (Mazimpaka, Nehring, Rutunda, España-Bonet;
-// LREC-COLING 2026 submission), Tables 3 and 4.
+// LREC 2026, pages 4881–4888), Tables 3 and 4.
 
 export function MetricCorrelationChart() {
   const rows = [["BLEU", 0.30], ["AfriCOMET QE STL 1.1", 0.34], ["chrF", 0.38], ["AfriCOMET STL 1.1", 0.52], ["Unbabel", 0.54], ["KinyCOMET XLM-R", 0.73], ["KinyCOMET Unbabel", 0.75]] as const
